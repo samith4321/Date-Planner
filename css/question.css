@@ -1,0 +1,521 @@
+/* ==========================================================
+   QUESTION PAGE
+========================================================== */
+.story h2,
+.story p,
+.question-title,
+.gift-area,
+#speechBubble{
+
+    opacity:0;
+    transform:translateY(25px);
+    transition:
+        opacity .7s ease,
+        transform .7s ease;
+
+}
+
+#playground,
+#yesBtn{
+
+    opacity:0;
+
+    transform:translateY(20px);
+
+    transition:all .7s ease;
+
+}
+
+#playground.show,
+#yesBtn.show{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+.story h2.show,
+.story p.show,
+.question-title.show,
+.gift-area.show,
+#speechBubble.show{
+
+    opacity:1;
+    transform:translateY(0);
+
+}
+
+.page{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    padding:80px 20px 40px;
+}
+
+.question-card{
+    width:min(980px,95vw);
+    min-height:720px;
+    padding:60px;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-start;
+    gap:24px;
+}
+
+.story{
+
+    max-width:650px;
+
+    margin:0 auto;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+}
+
+.story p{
+
+    color:var(--secondary);
+
+    line-height:1.8;
+
+}
+
+.question-title{
+
+    font-size:clamp(2.4rem,4vw,3.5rem);
+
+    line-height:1.15;
+
+    max-width:650px;
+
+    margin:0 auto;
+
+}
+
+.gift-area{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.gift{
+
+    font-size:5rem;
+
+    animation:giftFloat 3s ease-in-out infinite;
+
+}
+
+.speech{
+
+    width:fit-content;
+
+    margin:0 auto;
+
+    padding:18px 28px;
+
+    border-radius:22px;
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    backdrop-filter:blur(18px);
+
+}
+
+/* ---------- THIS WAS MISSING ---------- */
+
+.choice-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:40px;
+    margin-top:40px;
+    padding:0 40px;
+}
+
+/* -------------------------------------- */
+
+#playground{
+
+    width:300px;
+
+    height:290px;
+
+    position:relative;
+
+    overflow: visible;
+
+    flex-shrink:0;
+
+}
+
+#yesBtn{
+
+    min-width:180px;
+
+    height:64px;
+
+    align-self:flex-end;
+
+    margin-bottom:20px;
+
+}
+
+@keyframes giftFloat{
+
+    0%,100%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-10px);
+
+    }
+
+}
+
+@media(max-width:900px){
+
+    .question-card{
+
+        padding:35px;
+
+    }
+
+    .choice-row{
+
+        flex-direction:column;
+
+        justify-content:center;
+
+        align-items:flex-end;
+
+        gap:30px;
+
+    }
+
+    #yesBtn{
+
+        align-self:center;
+
+        margin-bottom:0;
+
+    }
+
+}
+
+@media(max-width:600px){
+
+    .page{
+
+        padding:20px;
+
+    }
+
+    .question-card{
+
+        padding:24px;
+
+    }
+
+    .question-title{
+
+        font-size:2.2rem;
+
+    }
+
+    .gift{
+
+        font-size:4rem;
+
+    }
+
+    #yesBtn.ready{
+
+    animation:pulse 1.2s infinite;
+
+    box-shadow:0 0 25px rgba(96,165,250,.7);
+
+}
+
+@keyframes pulse{
+
+    0%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.05);
+    }
+
+    100%{
+        transform:scale(1);
+    }
+
+}
+}
+
+/* ==========================================================
+   NO BUTTON HOUSE
+========================================================== */
+
+/* ==========================================================
+   MAGICAL DOOR
+========================================================== */
+
+#doorContainer{
+
+    position:absolute;
+
+    left:5px;
+
+    bottom:18px;
+
+    width:110px;
+
+    height:150px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:flex-end;
+
+    opacity:0;
+
+    transform:translateY(170px);
+
+    pointer-events:none;
+
+    z-index:40;
+
+}
+
+
+
+#doorContainer.show{
+
+    animation:doorRise .9s cubic-bezier(.18,1.3,.35,1) forwards;
+
+}
+
+@keyframes doorRise{
+
+    0%{
+
+        opacity:0;
+
+        transform:translateY(180px);
+
+    }
+
+    70%{
+
+        opacity:1;
+
+        transform:translateY(-12px);
+
+    }
+
+    85%{
+
+        transform:translateY(4px);
+
+    }
+
+    100%{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+#door{
+
+    position:relative;
+
+    width:95px;
+
+    height:140px;
+
+    transform-origin:left center;
+
+    transition:transform .55s ease;
+
+}
+
+#door.open{
+
+    transform:perspective(600px) rotateY(-70deg);
+
+}
+
+#door-frame{
+
+    position:absolute;
+
+    inset:0;
+
+    background:#4c2d16;
+
+    border-radius:18px 18px 8px 8px;
+
+    box-shadow:
+
+    inset 0 0 0 6px #3a1f10,
+
+    0 8px 18px rgba(0,0,0,.35);
+
+}
+
+#door-panel{
+
+    position:absolute;
+
+    inset:8px;
+
+    border-radius:12px 12px 6px 6px;
+
+    background:
+
+    linear-gradient(
+
+        90deg,
+
+        #8d5a2f,
+
+        #b87b45,
+
+        #8b582d
+
+    );
+
+}
+
+#door-knob{
+
+    position:absolute;
+
+    right:12px;
+
+    top:70px;
+
+    width:10px;
+
+    height:10px;
+
+    border-radius:50%;
+
+    background:#ffd95d;
+
+    box-shadow:0 0 10px gold;
+
+}
+
+#doorGlow{
+
+    position:absolute;
+
+    width:120px;
+
+    height:150px;
+
+    border-radius:50%;
+
+    background:
+        radial-gradient(
+            rgba(255,240,170,.9),
+            rgba(255,210,120,.35),
+            transparent 75%
+        );
+
+    filter:blur(22px);
+
+    opacity:0;
+
+    transition:.35s;
+
+}
+
+#doorContainer.show #doorGlow{
+
+    opacity:1;
+
+}
+
+
+
+/* ===========================
+   DOOR OPENING
+=========================== */
+
+#door{
+
+    transition:
+        transform .55s ease;
+
+    transform-origin:left center;
+
+}
+
+#door.open{
+
+    transform:
+        perspective(600px)
+        rotateY(-65deg);
+
+}
+
+#door.close{
+
+    transform:
+        perspective(600px)
+        rotateY(0deg);
+
+}
+
+/* ---------- Stone ---------- */
+
+#doorContainer::after{
+
+    content:"";
+
+    position:absolute;
+
+    bottom:-8px;
+
+    width:90px;
+
+    height:16px;
+
+    border-radius:50%;
+
+    background:
+
+        radial-gradient(
+
+            rgba(0,0,0,.28),
+
+            transparent 70%
+
+        );
+
+}
+

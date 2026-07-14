@@ -1,0 +1,526 @@
+/* ==========================================================
+   PLANNER PAGE
+========================================================== */
+
+.page{
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:flex-start;
+
+    padding:70px 20px;
+
+}
+
+.planner-card{
+
+    width:min(1100px,95vw);
+
+    padding:50px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:40px;
+
+}
+
+.planner-title{
+
+    font-family:"Playfair Display",serif;
+
+    font-size:3rem;
+
+    text-align:center;
+
+    margin:0;
+
+}
+
+.planner-subtitle{
+
+    text-align:center;
+
+    color:var(--secondary);
+
+    margin-top:-20px;
+
+    font-size:1.05rem;
+
+}
+
+.planner-section{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+}
+
+.planner-section h2{
+
+    font-size:1.35rem;
+
+    font-weight:600;
+
+    margin:0;
+
+}
+
+/* ==========================================================
+   CARD GRID
+========================================================== */
+
+.card-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+
+    gap:20px;
+
+}
+
+.card-grid.small{
+
+    grid-template-columns:repeat(4,1fr);
+
+}
+
+/* ==========================================================
+   CHOICE CARD
+========================================================== */
+
+.choice-card{
+
+    position:relative;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:14px;
+
+    min-height:150px;
+
+    border-radius:24px;
+
+    cursor:pointer;
+
+    user-select:none;
+
+    background:rgba(255,255,255,.06);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    backdrop-filter:blur(20px);
+
+    transition:
+
+        transform .25s,
+
+        background .25s,
+
+        box-shadow .25s,
+
+        border-color .25s;
+
+}
+
+.choice-card:hover{
+
+    transform:translateY(-6px);
+
+    background:rgba(255,255,255,.10);
+
+    border-color:rgba(96,165,250,.5);
+
+    box-shadow:0 10px 30px rgba(96,165,250,.20);
+
+}
+
+.choice-card span{
+
+    font-size:2.6rem;
+
+}
+
+.choice-card h3{
+
+    margin:0;
+
+    font-size:1.05rem;
+
+    font-weight:500;
+
+    text-align:center;
+
+}
+
+.choice-card.active{
+
+    background:rgba(96,165,250,.18);
+
+    border-color:#60a5fa;
+
+    box-shadow:0 0 30px rgba(96,165,250,.55);
+
+    transform:translateY(-5px) scale(1.02);
+
+}
+
+/* ==========================================================
+   SURPRISE CARD
+========================================================== */
+
+.choice-card.surprise{
+
+    border:1px dashed rgba(255,255,255,.35);
+
+}
+
+.choice-card.surprise:hover{
+
+    border-color:#ffd54f;
+
+    box-shadow:0 0 30px rgba(255,213,79,.35);
+
+}
+
+/* ==========================================================
+   ACTIVE CHECK
+========================================================== */
+
+.choice-card::after{
+
+    content:"✓";
+
+    position:absolute;
+
+    top:14px;
+
+    right:14px;
+
+    width:28px;
+
+    height:28px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:#60a5fa;
+
+    color:white;
+
+    font-size:.9rem;
+
+    opacity:0;
+
+    transform:scale(.3);
+
+    transition:.25s;
+
+}
+
+.choice-card.active::after{
+
+    opacity:1;
+
+    transform:scale(1);
+
+}
+
+/* ==========================================================
+   DATE INPUT
+========================================================== */
+
+.planner-input{
+
+    width:260px;
+
+    padding:16px 20px;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:18px;
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    color:white;
+
+    font-size:1rem;
+
+    backdrop-filter:blur(18px);
+
+    transition:.25s;
+
+}
+
+.planner-input:focus{
+
+    border-color:#60a5fa;
+
+    box-shadow:0 0 20px rgba(96,165,250,.35);
+
+}
+
+/* calendar icon */
+
+::-webkit-calendar-picker-indicator{
+
+    cursor:pointer;
+
+    filter:invert(1);
+
+    opacity:.9;
+
+}
+
+/* ==========================================================
+   MESSAGE BOX
+========================================================== */
+
+#notes{
+
+    min-height:140px;
+
+    resize:vertical;
+
+    padding:20px;
+
+    border-radius:20px;
+
+    border:1px solid rgba(255,255,255,.12);
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(20px);
+
+    color:white;
+
+    font-size:1rem;
+
+    outline:none;
+
+    transition:.25s;
+
+}
+
+#notes:focus{
+
+    border-color:#60a5fa;
+
+    box-shadow:0 0 20px rgba(96,165,250,.35);
+
+}
+
+#notes::placeholder{
+
+    color:rgba(255,255,255,.5);
+
+}
+
+/* ==========================================================
+   SUBMIT BUTTON
+========================================================== */
+
+.planner-submit{
+
+    align-self:center;
+
+    margin-top:20px;
+
+    min-width:320px;
+
+    padding:18px 36px;
+
+    border:none;
+
+    border-radius:20px;
+
+    cursor:pointer;
+
+    font-size:1.1rem;
+
+    font-weight:600;
+
+    color:white;
+
+    background:linear-gradient(
+        135deg,
+        #3b82f6,
+        #60a5fa
+    );
+
+    box-shadow:
+        0 10px 35px rgba(96,165,250,.35);
+
+    transition:
+        transform .25s,
+        box-shadow .25s,
+        filter .25s;
+
+}
+
+.planner-submit:hover{
+
+    transform:
+        translateY(-4px)
+        scale(1.02);
+
+    filter:brightness(1.05);
+
+    box-shadow:
+        0 15px 45px rgba(96,165,250,.55);
+
+}
+
+.planner-submit:active{
+
+    transform:scale(.98);
+
+}
+
+.planner-submit:disabled{
+
+    opacity:.55;
+
+    cursor:not-allowed;
+
+    transform:none;
+
+    box-shadow:none;
+
+}
+
+/* ==========================================================
+   FADE IN
+========================================================== */
+
+.planner-card{
+
+    animation:plannerFade .8s ease;
+
+}
+
+@keyframes plannerFade{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(30px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* ==========================================================
+   MOBILE
+========================================================== */
+
+@media(max-width:900px){
+
+    .planner-card{
+
+        padding:35px;
+
+    }
+
+    .card-grid{
+
+        grid-template-columns:
+        repeat(2,1fr);
+
+    }
+
+    .card-grid.small{
+
+        grid-template-columns:
+        repeat(2,1fr);
+
+    }
+
+}
+
+@media(max-width:600px){
+
+    .planner-card{
+
+        padding:24px;
+
+    }
+
+    .planner-title{
+
+        font-size:2.2rem;
+
+    }
+
+    .planner-subtitle{
+
+        font-size:.95rem;
+
+    }
+
+    .card-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .card-grid.small{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .choice-card{
+
+        min-height:130px;
+
+    }
+
+    .planner-input{
+
+        width:100%;
+
+    }
+
+    .planner-submit{
+
+        width:100%;
+
+        min-width:unset;
+
+    }
+
+}

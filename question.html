@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+      <script>
+if (sessionStorage.getItem("authenticated") !== "true") {
+    window.location.href = "password.html";
+}
+</script>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>One Last Question</title>
+
+    <meta name="theme-color"
+          content="#0F172A">
+
+    <link rel="manifest"
+          href="manifest.json">
+
+    <link rel="stylesheet"
+          href="css/style.css">
+
+          <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/question.css">
+<link rel="stylesheet" href="css/character.css">
+
+</head>
+
+<body>
+
+    <div class="background">
+
+        <div class="moon"></div>
+
+        <div id="stars"></div>
+
+        <div class="glow glow-one"></div>
+
+        <div class="glow glow-two"></div>
+
+        <div id="particles"></div>
+
+    </div>
+
+    <main class="page" id="app"></main>
+
+    <script type="module" src="js/question.js"></script>
+
+</body>
+
+</html>

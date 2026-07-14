@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <script>
+if (sessionStorage.getItem("authenticated") !== "true") {
+    window.location.href = "password.html";
+}
+</script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our First Date ❤️</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/planner.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="page">
+
+<div class="glass planner-card">
+
+<h1 class="planner-title">
+❤️ Plan Our First Date
+</h1>
+
+<p class="planner-subtitle">
+Now it's your turn ❤️
+Choose what sounds perfect.
+</p>
+
+<!-- DATE -->
+
+<section class="planner-section">
+
+<h2>📅 Pick a Day</h2>
+
+<input
+id="datePicker"
+type="date"
+class="planner-input">
+
+</section>
+
+<!-- TIME -->
+
+<section class="planner-section">
+
+<h2>🕒 Pick a Time</h2>
+
+<div class="card-grid small">
+
+<div class="choice-card" data-group="time">
+<span>🌅</span>
+<h3>Morning</h3>
+</div>
+
+<div class="choice-card" data-group="time">
+<span>☀</span>
+<h3>Afternoon</h3>
+</div>
+
+<div class="choice-card" data-group="time">
+<span>🌇</span>
+<h3>Evening</h3>
+</div>
+
+<div class="choice-card" data-group="time">
+<span>🌙</span>
+<h3>Night</h3>
+</div>
+
+</div>
+
+</section>
+
+<!-- FOOD -->
+
+<section class="planner-section">
+
+<h2>☕ First...</h2>
+
+<div class="card-grid">
+
+<div class="choice-card" data-group="food">
+<span>☕</span>
+<h3>Coffee</h3>
+</div>
+
+<div class="choice-card" data-group="food">
+<span>🍦</span>
+<h3>Ice Cream</h3>
+</div>
+
+<div class="choice-card surprise" data-group="food">
+<span>🎲</span>
+<h3>Surprise Me</h3>
+</div>
+
+</div>
+
+</section>
+
+<!-- ACTIVITY -->
+
+<section class="planner-section">
+
+<h2>🎯 Then...</h2>
+
+<div class="card-grid">
+
+<div class="choice-card" data-group="activity">
+<span>🎬</span>
+<h3>Movie</h3>
+</div>
+
+<div class="choice-card" data-group="activity">
+<span>🎳</span>
+<h3>Bowling</h3>
+</div>
+
+<div class="choice-card" data-group="activity">
+<span>🕹</span>
+<h3>Arcade</h3>
+</div>
+
+<div class="choice-card" data-group="activity">
+<span>🏸</span>
+<h3>Badminton</h3>
+</div>
+
+<div class="choice-card surprise" data-group="activity">
+<span>🎲</span>
+<h3>Surprise Me</h3>
+</div>
+
+</div>
+
+</section>
+
+<!-- ENDING -->
+
+<section class="planner-section">
+
+<h2>🌇 Afterwards...</h2>
+
+<div class="card-grid">
+
+<div class="choice-card" data-group="ending">
+<span>🌊</span>
+<h3>Sankey Tank</h3>
+</div>
+
+<div class="choice-card" data-group="ending">
+<span>🌳</span>
+<h3>Cubbon Park</h3>
+</div>
+
+<div class="choice-card" data-group="ending">
+<span>🌃</span>
+<h3>Rooftop Café</h3>
+</div>
+
+<div class="choice-card surprise" data-group="ending">
+<span>🎲</span>
+<h3>Surprise Me</h3>
+</div>
+
+</div>
+
+</section>
+
+<!-- EXTRA -->
+
+<section class="planner-section">
+
+<h2>✨ One Little Extra</h2>
+
+<div class="card-grid">
+
+<div class="choice-card" data-group="extra">
+<span>🌷</span>
+<h3>Flowers</h3>
+</div>
+
+<div class="choice-card" data-group="extra">
+<span>🚗</span>
+<h3>Long Drive</h3>
+</div>
+
+<div class="choice-card" data-group="extra">
+<span>📸</span>
+<h3>Photo Booth</h3>
+</div>
+
+<div class="choice-card" data-group="extra">
+<span>⭐</span>
+<h3>Stargazing</h3>
+</div>
+
+<div class="choice-card" data-group="extra">
+<span>❌</span>
+<h3>No Extra</h3>
+</div>
+
+<div class="choice-card surprise" data-group="extra">
+<span>🎲</span>
+<h3>Surprise Me</h3>
+</div>
+
+</div>
+
+</section>
+
+<!-- NOTES -->
+
+<section class="planner-section">
+
+<h2>💌 Message</h2>
+
+<textarea
+id="notes"
+placeholder="Anything you'd like to tell me?"></textarea>
+
+</section>
+
+<button
+id="confirmDate"
+class="planner-submit">
+
+❤️ This Sounds Perfect
+
+</button>
+
+</div>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script type="module" src="js/planner.js"></script>
+
+</body>
+
+</html>

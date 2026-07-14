@@ -1,0 +1,672 @@
+/* ==========================================================
+   CARTOON CHARACTER
+========================================================== */
+
+#playground {
+    width: 420px;
+    height: 320px;
+    position: relative;
+    overflow: visible;
+}
+.toon{
+
+    position:absolute;
+
+    left:0;
+    top:0;
+
+    width:120px;
+    height:220px;
+
+    will-change:transform;
+
+    transform:translate3d(40px,20px,0);
+
+}
+
+/* ==========================
+   Speech Bubble
+========================== */
+
+.bubble{
+
+    position:absolute;
+
+    bottom:205px;
+    left:50%;
+transform:translateX(-50%);
+
+    padding:12px 18px;
+
+    background:#fff;
+
+    color:#222;
+
+    border-radius:20px;
+
+    border:4px solid #222;
+
+    font-weight:700;
+
+    white-space:nowrap;
+
+    z-index:20;
+
+}
+
+.bubble::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:30px;
+
+    bottom:-11px;
+
+    width:18px;
+    height:18px;
+
+    background:white;
+
+    border-left:4px solid #222;
+    border-bottom:4px solid #222;
+
+    transform:rotate(-45deg);
+
+}
+
+/* ==========================
+   Hood
+========================== */
+
+.hood{
+
+    position:absolute;
+
+    width:102px;
+    height:102px;
+
+    background:#3B82F6;
+
+    border:4px solid #222;
+
+    border-radius:50%;
+
+    left:9px;
+    top:0;
+
+    z-index:1;
+
+}
+
+/* ==========================
+   Head
+========================== */
+
+.head{
+
+    position:absolute;
+
+    left:15px;
+    top:8px;
+
+    width:90px;
+    height:90px;
+
+    background:#FFF7EE;
+
+    border:4px solid #222;
+
+    border-radius:50%;
+
+    z-index:2;
+
+}
+
+/* ==========================
+   Eyebrows
+========================== */
+
+.eyebrow{
+
+    position:absolute;
+
+    width:22px;
+    height:4px;
+
+    background:#222;
+
+    border-radius:10px;
+
+    top:16px;
+
+    transition:all .35s ease;
+
+}
+
+.left-brow{
+
+    left:14px;
+
+    transform:rotate(-8deg);
+
+}
+
+.right-brow{
+
+    right:14px;
+
+    transform:rotate(8deg);
+
+}
+
+/* ==========================
+   Eyes
+========================== */
+
+.eye{
+
+    position:absolute;
+
+    width:18px;
+    height:24px;
+
+    background:white;
+
+    border:3px solid #222;
+
+    border-radius:50%;
+
+    top:25px;
+
+    overflow:hidden;
+
+}
+
+.left{
+
+    left:17px;
+
+}
+
+.right{
+
+    right:17px;
+
+}
+
+.pupil{
+
+    position:absolute;
+
+    width:8px;
+    height:8px;
+
+    background:#222;
+
+    border-radius:50%;
+
+    left:4px;
+    top:8px;
+
+    transition:transform .08s linear;
+
+}
+
+/* ==========================
+   Mouth
+========================== */
+
+.mouth{
+
+    position:absolute;
+
+    left:50%;
+
+    bottom:18px;
+
+    width:20px;
+
+    height:10px;
+
+    border-bottom:4px solid #222;
+
+    border-radius:0 0 20px 20px;
+
+    transform:translateX(-50%);
+
+}
+
+/* ==========================
+   Body
+========================== */
+
+.body{
+
+    position:absolute;
+
+    left:22px;
+    top:92px;
+
+    width:76px;
+    height:90px;
+
+    background:#3B82F6;
+
+    border:4px solid #222;
+
+    border-radius:28px;
+
+}
+
+/* ==========================
+   Arms
+========================== */
+
+.arm{
+
+    position:absolute;
+
+    width:38px;
+    height:9px;
+
+    background:#3B82F6;
+
+    border:4px solid #222;
+
+    border-radius:20px;
+
+    top:110px;
+
+}
+
+.left-arm{
+
+    left:-6px;
+
+    transform:rotate(28deg);
+
+}
+
+.right-arm{
+
+    right:-6px;
+
+    transform:rotate(-28deg);
+
+}
+
+/* ==========================
+   Legs
+========================== */
+
+.leg{
+
+    position:absolute;
+
+    width:10px;
+    height:42px;
+
+    background:#3B82F6;
+
+    border:4px solid #222;
+
+    border-radius:20px;
+
+    top:174px;
+
+}
+
+.left-leg{
+
+    left:36px;
+
+}
+
+.right-leg{
+
+    right:36px;
+
+}
+
+/* ==========================
+   Shoes
+========================== */
+
+.shoe{
+
+    position:absolute;
+
+    width:26px;
+    height:14px;
+
+    background:white;
+
+    border:4px solid #222;
+
+    border-radius:20px;
+
+    top:210px;
+
+}
+
+.left-shoe{
+
+    left:22px;
+
+}
+
+.right-shoe{
+
+    right:22px;
+
+}
+
+/* ==========================
+   Idle Animation
+========================== */
+
+@keyframes bob{
+
+    0%,100%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-8px);
+
+    }
+
+}
+
+/* ==========================
+   Blink Animation
+========================== */
+
+.blink .eye{
+
+    height:4px;
+
+    top:36px;
+
+    border-radius:10px;
+
+}
+
+.blink .pupil{
+
+    opacity:0;
+
+}
+
+.character-label{
+
+    margin-top:10px;
+
+    text-align:center;
+
+    font-size:1rem;
+
+    font-weight:700;
+
+    color:white;
+
+    letter-spacing:.5px;
+
+}
+
+.toon.running{
+
+    transition:
+        transform .18s cubic-bezier(.22,1,.36,1);
+
+}
+
+.toon.prepare{
+
+    transform:
+        translate3d(var(--x),var(--y),0)
+        scale(.95)
+        rotate(-6deg);
+
+}
+
+.dust{
+
+    position:absolute;
+
+    width:26px;
+
+    height:14px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.45);
+
+    filter:blur(5px);
+
+    animation:dust .4s forwards;
+
+}
+
+@keyframes dust{
+
+    from{
+
+        opacity:.8;
+
+        transform:scale(.6);
+
+    }
+
+    to{
+
+        opacity:0;
+
+        transform:
+            translateY(-12px)
+            scale(1.6);
+
+    }
+
+}
+
+/* ==========================================================
+   EXPRESSIONS
+========================================================== */
+
+.toon.normal .mouth{
+
+    width:20px;
+    border-bottom:4px solid #222;
+
+}
+
+.toon.nervous .mouth{
+
+    width:14px;
+    height:2px;
+    border:none;
+    background:#222;
+
+}
+
+.toon.scared .mouth{
+
+    width:16px;
+    height:16px;
+
+    border:4px solid #222;
+
+    border-radius:50%;
+
+}
+
+.toon.laugh .mouth{
+
+    width:26px;
+    height:14px;
+
+    border:4px solid #222;
+
+    border-top:none;
+
+    border-radius:0 0 30px 30px;
+
+}
+
+.toon.cocky .mouth{
+
+    width:18px;
+
+    border-bottom:4px solid #222;
+
+    transform:
+        translateX(-50%)
+        rotate(-10deg);
+
+}
+
+.toon.nervous .left-brow{
+
+    transform:rotate(-22deg);
+
+}
+
+.toon.nervous .right-brow{
+
+    transform:rotate(22deg);
+
+}
+
+.toon.scared .left-brow{
+
+    transform:rotate(-35deg);
+
+}
+
+.toon.scared .right-brow{
+
+    transform:rotate(35deg);
+
+}
+
+.toon.cocky .left-brow{
+
+    transform:rotate(8deg);
+
+}
+
+.toon.cocky .right-brow{
+
+    transform:rotate(-8deg);
+
+}
+
+/* ==========================
+FACE STATES
+========================== */
+
+.toon[data-face="idle"] .mouth{
+
+    width:22px;
+    height:10px;
+
+    border-bottom:4px solid #222;
+
+}
+
+.toon[data-face="nervous"] .mouth{
+
+    width:16px;
+    height:3px;
+
+    background:#222;
+
+    border:none;
+
+}
+
+.toon[data-face="scared"] .mouth{
+
+    width:18px;
+    height:18px;
+
+    border:4px solid #222;
+
+    border-radius:50%;
+
+    background:white;
+
+}
+
+.toon[data-face="laugh"] .mouth{
+
+    width:30px;
+    height:18px;
+
+    border:4px solid #222;
+
+    border-top:none;
+
+    border-radius:0 0 30px 30px;
+
+}
+
+.toon[data-face="cocky"] .mouth{
+
+    width:18px;
+
+    border-bottom:4px solid #222;
+
+    transform:
+        translateX(-50%)
+        rotate(-15deg);
+
+}
+
+.toon[data-face="nervous"] .left-brow{
+
+    transform:rotate(-25deg);
+
+}
+
+.toon[data-face="nervous"] .right-brow{
+
+    transform:rotate(25deg);
+
+}
+
+.toon[data-face="scared"] .left-brow{
+
+    transform:rotate(-40deg);
+
+}
+
+.toon[data-face="scared"] .right-brow{
+
+    transform:rotate(40deg);
+
+}
+
+.toon[data-face="cocky"] .left-brow{
+
+    transform:rotate(12deg);
+
+}
+
+.toon[data-face="cocky"] .right-brow{
+
+    transform:rotate(-18deg);
+
+}
+
+.toon[data-face="laugh"] .eyelid{
+
+    top:0;
+
+}

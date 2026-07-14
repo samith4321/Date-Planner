@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <script>
+if (sessionStorage.getItem("authenticated") !== "true") {
+    window.location.href = "password.html";
+}
+</script>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>For Ibanylla ❤️</title>
+
+    <meta
+        name="theme-color"
+        content="#0F172A">
+
+    <link
+        rel="manifest"
+        href="manifest.json">
+
+    <link
+        rel="stylesheet"
+        href="css/style.css">
+
+</head>
+
+<body>
+
+    <!-- ==========================
+         Animated Background
+    =========================== -->
+
+    <div class="background">
+
+        <div class="moon"></div>
+
+        <div id="stars"></div>
+
+        <div class="glow glow-one"></div>
+
+        <div class="glow glow-two"></div>
+
+        <div id="particles"></div>
+
+    </div>
+
+    <!-- ==========================
+         Main Content
+    =========================== -->
+
+    <main class="page" id = "app"></main>
+
+        <!-- every page injects content here -->
+
+    </main>
+
+    <script type="module" src="js/index.js"></script>
+
+</body>
+
+</html>

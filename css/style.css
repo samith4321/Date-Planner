@@ -1,0 +1,741 @@
+/* ===========================================
+   DESIGN SYSTEM
+=========================================== */
+
+:root{
+
+--bg:#0F172A;
+
+--glass:rgba(255,255,255,.08);
+
+--border:rgba(255,255,255,.12);
+
+--blue:#60A5FA;
+
+--blue-dark:#3B82F6;
+
+--text:#F8FAFC;
+
+--secondary:#CBD5E1;
+
+--glow:rgba(96,165,250,.45);
+
+--radius:28px;
+
+--transition:.35s ease;
+
+--card-width:min(92vw,760px);
+
+font-size:16px;
+
+}
+
+/* ===========================================
+RESET
+=========================================== */
+
+*{
+
+margin:0;
+
+padding:0;
+
+box-sizing:border-box;
+
+}
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+body{
+
+background:var(--bg);
+
+color:var(--text);
+
+font-family:
+Inter,
+Segoe UI,
+sans-serif;
+
+overflow-x:hidden;
+overflow-y:auto;
+
+min-height:100vh;
+
+}
+
+/* ===========================================
+   TYPOGRAPHY
+=========================================== */
+
+h1{
+    font-size:clamp(2.2rem,5vw,3.8rem);
+    font-weight:700;
+    line-height:1.15;
+    margin-bottom:24px;
+}
+
+h2{
+    font-size:clamp(1.8rem,4vw,2.8rem);
+    font-weight:700;
+    margin-bottom:20px;
+}
+
+p{
+    color:var(--secondary);
+    line-height:1.9;
+    font-size:1.08rem;
+}
+
+.center{
+    text-align:center;
+}
+
+.hidden{
+    opacity:0;
+    pointer-events:none;
+}
+
+.visible{
+    opacity:1;
+}
+
+/* ===========================================
+PAGE
+=========================================== */
+
+.page{
+
+position:relative;
+
+z-index:20;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+width:100vw;
+
+height:100vh;
+
+padding:24px;
+
+}
+
+/* ===========================================
+BACKGROUND
+=========================================== */
+
+.background{
+
+position:fixed;
+
+inset:0;
+
+overflow:hidden;
+
+z-index:-10;
+
+}
+
+/* ===========================================
+MOON
+=========================================== */
+
+.moon{
+
+position:absolute;
+
+right:10%;
+
+top:8%;
+
+width:260px;
+
+height:260px;
+
+border-radius:50%;
+
+background:
+
+radial-gradient(circle,
+#ffffff,
+#dbeafe 60%,
+transparent 100%);
+
+box-shadow:
+
+0 0 80px rgba(96,165,250,.4),
+
+0 0 180px rgba(96,165,250,.25);
+
+animation:
+
+moonFloat 10s ease-in-out infinite;
+
+filter:blur(.3px);
+
+}
+
+/* ===========================================
+GLOWS
+=========================================== */
+
+.glow{
+
+position:absolute;
+
+border-radius:50%;
+
+filter:blur(120px);
+
+opacity:.45;
+
+}
+
+.glow-one{
+
+width:450px;
+
+height:450px;
+
+background:#2563eb;
+
+top:-100px;
+
+left:-120px;
+
+animation:
+
+floatGlow1 18s infinite alternate ease-in-out;
+
+}
+
+.glow-two{
+
+width:400px;
+
+height:400px;
+
+background:#1d4ed8;
+
+bottom:-150px;
+
+right:-100px;
+
+animation:
+
+floatGlow2 22s infinite alternate ease-in-out;
+
+}
+
+/* ===========================================
+STARS
+=========================================== */
+
+.star{
+
+    position:absolute;
+
+    border-radius:50%;
+
+    background:white;
+
+    box-shadow:
+        0 0 4px rgba(255,255,255,.9);
+
+    animation:twinkle linear infinite;
+
+    will-change:opacity,transform;
+
+}
+
+/* ===========================================
+PARTICLES
+=========================================== */
+
+.particle{
+
+position:absolute;
+
+border-radius:50%;
+
+background:
+
+rgba(255,255,255,.12);
+
+animation:
+
+particleFloat linear infinite;
+
+}
+
+/* ===========================================
+GLASS CARD
+=========================================== */
+
+.glass{
+
+    width:var(--card-width);
+
+    position:relative;
+
+    overflow:hidden;
+
+    border-radius:32px;
+
+    padding:60px;
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    backdrop-filter:blur(24px);
+
+    -webkit-backdrop-filter:blur(24px);
+
+    box-shadow:
+        0 20px 60px rgba(0,0,0,.35),
+        inset 0 1px rgba(255,255,255,.08);
+
+    transition:
+        transform .45s ease,
+        box-shadow .45s ease;
+
+}
+
+.glass:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:
+        0 30px 70px rgba(0,0,0,.4),
+        0 0 40px rgba(96,165,250,.15);
+
+}
+
+.glass::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+    linear-gradient(
+
+        130deg,
+
+        rgba(255,255,255,.12),
+
+        transparent 35%,
+
+        transparent 65%,
+
+        rgba(255,255,255,.05)
+
+    );
+
+    pointer-events:none;
+
+}
+
+/* ===========================================
+BUTTON
+=========================================== */
+
+.btn{
+
+    display:inline-flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:10px;
+
+    padding:16px 36px;
+
+    border:none;
+
+    border-radius:999px;
+
+    cursor:pointer;
+
+    color:white;
+
+    font-size:1rem;
+
+    font-weight:600;
+
+    background:
+
+    linear-gradient(
+        135deg,
+        #60A5FA,
+        #3B82F6
+    );
+
+    transition:
+        transform .3s,
+        box-shadow .3s,
+        filter .3s;
+
+}
+
+.btn:hover{
+
+    transform:
+        translateY(-3px)
+        scale(1.03);
+
+    box-shadow:
+
+        0 0 30px rgba(96,165,250,.45);
+
+}
+
+.btn:active{
+
+    transform:scale(.97);
+
+}
+
+/* ===========================================
+ANIMATIONS
+=========================================== */
+
+/* ===========================================
+   SHARED ANIMATIONS
+=========================================== */
+
+.fade-up{
+
+    opacity:0;
+
+    transform:
+        translateY(30px);
+
+    transition:
+
+        opacity .8s ease,
+
+        transform .8s ease;
+
+}
+
+.fade-up.show{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+
+.scale-in{
+
+    opacity:0;
+
+    transform:scale(.8);
+
+    transition:.7s ease;
+
+}
+
+.scale-in.show{
+
+    opacity:1;
+
+    transform:scale(1);
+
+}
+
+.float{
+
+    animation:
+
+        gentleFloat 4s ease-in-out infinite;
+
+}
+
+@keyframes gentleFloat{
+
+    0%,100%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-8px);
+
+    }
+
+}
+
+@keyframes moonFloat{
+
+0%,100%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-18px);
+
+}
+
+}
+
+@keyframes twinkle{
+
+    0%{
+
+        opacity:.15;
+        transform:scale(.7);
+
+    }
+
+    50%{
+
+        opacity:1;
+        transform:scale(1.25);
+
+    }
+
+    100%{
+
+        opacity:.2;
+        transform:scale(.8);
+
+    }
+
+}
+
+@keyframes particleFloat{
+
+from{
+
+transform:translateY(0);
+
+}
+
+to{
+
+transform:translateY(-120vh);
+
+}
+
+}
+
+@keyframes floatGlow1{
+
+to{
+
+transform:translate(120px,80px);
+
+}
+
+}
+
+@keyframes floatGlow2{
+
+to{
+
+transform:translate(-140px,-80px);
+
+}
+
+}
+
+@media(max-width:768px){
+
+    .glass{
+
+        padding:36px 28px;
+
+        border-radius:26px;
+
+        .card{
+
+display:flex;
+
+flex-direction:column;
+
+gap:24px;
+
+justify-content:center;
+
+align-items:flex-start;
+
+opacity:0;
+
+transform:
+
+translateY(30px)
+
+scale(.98);
+
+transition:
+
+opacity .8s ease,
+
+transform .8s ease;
+
+}
+
+.card.show{
+
+opacity:1;
+
+transform:
+
+translateY(0)
+
+scale(1);
+
+}
+
+    }
+
+    .page{
+
+        padding:18px;
+
+    }
+
+    .moon{
+
+        width:170px;
+        height:170px;
+
+        right:-20px;
+
+    }
+
+}
+
+@media(max-width:480px){
+
+    p{
+
+        font-size:1rem;
+
+        line-height:1.8;
+
+    }
+
+    .btn{
+
+        width:100%;
+
+    }
+
+}
+
+/* ===========================================
+LANDING PAGE
+=========================================== */
+
+.landing-card{
+
+max-width:760px;
+
+display:flex;
+
+flex-direction:column;
+
+gap:28px;
+
+opacity:0;
+
+transform:
+
+translateY(35px);
+
+animation:
+
+landingFade
+
+1s forwards;
+
+}
+
+.landing-card h1{
+
+margin-bottom:6px;
+
+}
+
+.landing-card p{
+
+font-size:1.08rem;
+
+line-height:1.9;
+
+}
+
+#beginBtn{
+
+align-self:center;
+
+margin-top:12px;
+
+min-width:220px;
+
+}
+
+@keyframes landingFade{
+
+to{
+
+opacity:1;
+
+transform:
+
+translateY(0);
+
+}
+
+}
+
+/* ===========================================
+TEXT REVEAL
+=========================================== */
+
+.fade-item{
+
+    opacity:0;
+
+    transform:
+        translateY(18px);
+
+    transition:
+
+        opacity .8s ease,
+
+        transform .8s ease;
+
+}
+
+.fade-item.show{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+
+
+

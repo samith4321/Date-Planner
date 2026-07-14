@@ -1,0 +1,143 @@
+.page{
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:30px;
+
+}
+
+.success-card{
+
+    width:min(700px,92vw);
+
+    padding:70px 50px;
+
+    text-align:center;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:28px;
+
+    animation:fadeUp .9s ease;
+
+}
+
+.success-heart{
+
+    font-size:5rem;
+
+    animation:heartFloat 2.5s ease-in-out infinite;
+
+}
+
+.success-card h1{
+
+    font-family:"Playfair Display",serif;
+
+    font-size:3rem;
+
+    margin:0;
+
+}
+
+.success-card p{
+
+    font-size:1.1rem;
+
+    line-height:1.9;
+
+    color:var(--secondary);
+
+    max-width:520px;
+
+    margin:auto;
+
+}
+
+.countdown{
+
+    padding:22px;
+
+    border-radius:18px;
+
+    background:rgba(255,255,255,.06);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    font-size:1rem;
+
+}
+
+.success-card .btn{
+
+    margin:15px auto 0;
+
+    min-width:240px;
+
+}
+
+@keyframes heartFloat{
+
+    0%,100%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-12px) scale(1.08);
+
+    }
+
+}
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(40px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+@media(max-width:700px){
+
+    .success-card{
+
+        padding:40px 25px;
+
+    }
+
+    .success-card h1{
+
+        font-size:2.2rem;
+
+    }
+
+    .success-heart{
+
+        font-size:4rem;
+
+    }
+
+}
